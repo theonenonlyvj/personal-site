@@ -115,10 +115,10 @@ export interface Impact { life: string; n: string; unit: string; how: string }
 // Counted on 2026-12-04 from the verbatim history of 35 rooms, Aug 18 to Dec 4, 2026.
 // Job-search, employer and build rooms are not in the count.
 export const IMPACT: Impact[] = [
-  { life: 'Someone answers at 3am', n: '742', unit: 'messages sent between midnight and 6am', how: 'Half of them got a first reply within 22 seconds. Across all hours the median is 35 seconds. No person we could hire is awake and caught up at that hour.' },
-  { life: 'Two bills got smaller in one morning', n: '−67% and −25%', unit: 'internet and electricity', how: 'I asked if we were overpaying. It read our bills, gave me the words for one call to the internet company, and compared electricity plans against our last twelve months. The electricity figure is its estimate.' },
   { life: 'It is part of every day', n: '109 of 109', unit: 'days that one of us used it', how: 'In a typical week we use 18 different rooms. It lives in the chat app we already have open.' },
   { life: 'My wife uses it, and she didn\'t build it', n: '15% → 41%', unit: 'her share of our messages, August to November', how: 'She has used 23 rooms on 101 of those days. She asks it for things and expects them to work.' },
+  { life: 'Two bills got smaller in one morning', n: '−67% and −25%', unit: 'internet and electricity', how: 'I asked if we were overpaying. It read our bills, gave me the words for one call to the internet company, and compared electricity plans against our last twelve months. The electricity figure is its estimate.' },
+  { life: 'Someone answers at 3am', n: '742', unit: 'messages sent between midnight and 6am', how: 'Half of them got a first reply within 22 seconds. Across all hours the median is 35 seconds. No person we could hire is awake and caught up at that hour.' },
   { life: 'We walk into the pediatrician with numbers', n: '3,001', unit: 'care entries in the baby\'s first 90 days', how: 'Before a checkup I asked for feeds and diapers by week since birth. The table took about five minutes, and neither of us had to remember anything.' },
   { life: 'It annoys me less each month', n: '13% → 5%', unit: 'of my messages with a swear word or a filed complaint', how: 'September to November, across every room. It is a crude measure and it moves the right way.' },
 ]
@@ -201,14 +201,14 @@ export const TIMELINE: [string, string, string][] = [
 
 export const SCORE = {
   working: [
-    'The wall display. It is always on and we use it all the time.',
-    'The baby log. No thought required at 3am.',
+    'Research before a decision: purchases, bills, paperwork, a vet estimate.',
+    'The wall display and the baby log. Always on, and no thought required at 3am.',
     'Answers that already know our context.',
     'The nightly handoff. Nothing depends on one long conversation surviving.',
   ],
   half: [
-    'The activities agent. About half its ideas land.',
-    'My wife has barely moved in. A newborn does that. Her side is ready when she is.',
+    'My wife\'s own rooms. She uses the shared rooms daily and her personal ones far less.',
+    'Follow-through. Reminders and handoffs between rooms still get dropped, and I am the one who notices.',
     'A lot of our daily use is still close to what a fresh chat window gives us.',
   ],
   no: [
