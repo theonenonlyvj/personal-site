@@ -3,7 +3,7 @@ import type { FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import '../styles/ga2ramos.css'
 import {
-  AGENTS_DO, BUY_INSTEAD, DAY_ZERO, ENGINES, FAILOVER_STEPS, FALLBACK, IMPACT, INCIDENTS, I_DO, LAYERS, NIGHT, PRODUCT_CALLS, QUESTIONS,
+  AGENTS_DO, BUY_INSTEAD, CODE_DOES, DAY_ZERO, ENGINES, FAILOVER_STEPS, FALLBACK, IMPACT, INCIDENTS, I_DO, LAYERS, MODEL_DOES, NIGHT, PRODUCT_CALLS, QUESTIONS,
   ROLES, RULES, SCORE, STACK, STAFF, TIMELINE, daysSince,
 } from '../data/ga2ramos'
 import type { EngineKey } from '../data/ga2ramos'
@@ -11,9 +11,9 @@ import type { EngineKey } from '../data/ga2ramos'
 const asset = (path: string) => `${import.meta.env.BASE_URL}${path}`
 
 const SECTIONS = [
-  ['story', 'The story'], ['staff', 'The staff'], ['impact', 'What it changed'], ['try', 'Try one'], ['what', 'What it is'], ['data', 'Whose data'], ['night', 'Overnight'],
-  ['models', 'Any model'], ['broke', 'What broke'], ['product', 'Product calls'], ['method', 'How I work'], ['timeline', 'Timeline'],
-  ['today', 'Where it stands'],
+  ['story', 'The story'], ['staff', 'The staff'], ['impact', 'What it changed'], ['buy', 'Why not buy one'],
+  ['calls', 'Calls I made'], ['broke', 'What broke'], ['method', 'How I work'], ['how', 'How it works'],
+  ['wall', 'The kitchen wall'], ['timeline', 'Timeline'], ['today', 'Where it stands'],
 ] as const
 
 export default function Ga2RamOS() {
@@ -24,17 +24,18 @@ export default function Ga2RamOS() {
         <p className="g-kicker">Ga2RamOS · our household operating system</p>
         <h1>Rich people have staff.<br /><em>I built mine.</em></h1>
         <p className="g-lede">
-          Ga2RamOS is software on three computers in our house that keeps dozens of AI agents on the job.{' '}
-          <b>Each agent has one role, like a member of staff.</b> One researches what we buy, one looks after the house
-          and its bills, one gets us ready for doctor visits, one plans our evenings, and one is chief of staff over the
-          rest. They work from files on our own disks and hand off to
-          each other every night. I designed it, I direct it and I test it every day. The agents write the code.
+          Ga2RamOS is software on three computers in our house. It keeps about forty AI agents on the job for my wife and
+          me, each with one role, like a member of staff. One researches what we buy, one looks after the house and its
+          bills, one gets us ready for doctor visits, one plans our evenings, and a chief of staff reads all their
+          reports. They keep notes on how we like things done, so we don't explain ourselves twice. I designed it and I
+          use it every day. The agents write the code. A second agent reviews each change to the OS, and a service
+          checks what an agent says it did against what actually ran.
         </p>
         <div className="g-strip">
           <div><b>{days.toLocaleString()}</b><span>days since the first commit, on June 7, 2026</span></div>
-          <div><b>3</b><span>AI companies' models it can run on</span></div>
-          <div><b>12,740</b><span>tests in the running code</span></div>
-          <div><b>10</b><span>house laws every agent answers to</span></div>
+          <div><b>108 of 109</b><span>days one of us used it, not counting the baby log</span></div>
+          <div><b>35 sec</b><span>median wait for a first reply, at any hour</span></div>
+          <div><b>2</b><span>AI companies it switches between on its own, with a third wired in</span></div>
         </div>
       </header>
 
@@ -44,7 +45,7 @@ export default function Ga2RamOS() {
 
       <section className="g-sec" id="story">
         <span className="g-num">01 · The story</span>
-        <h2>How it got here</h2>
+        <h2>It started with notes for one agent</h2>
         <div className="g-story">
           <p>
             The idea started while I was building small games with AI agents. I was managing a team of builders, and I
@@ -57,47 +58,42 @@ export default function Ga2RamOS() {
             zero, and the advice got better.
           </p>
           <p>
-            By August I wanted that for the whole household. One agent per job, each with its own folder of notes and
-            its own chat room, organised like staff. The first version went live on August 18, just before the baby
-            arrived.
+            By August I wanted that for the whole household, for both of us. One agent per job, each with its own folder
+            of notes and its own chat room, organised like staff. The first version went live on August 18, just before
+            the baby arrived.
           </p>
           <p>
-            September was rough. One day 134 agents ran at once. One posted as me. One night an expired login took down
-            most of the handoffs. I told the agents the system was costing me 500 times more time than doing the tasks
-            myself, and some weeks that was true.
+            September was rough. One day 134 agent processes ran at once. One agent posted as me. One night an expired
+            login took down most of the handoffs. On September 7 I typed: "This system is costing me 500x MORE time than
+            just doing tasks myself." Some weeks that was true.
           </p>
           <p>
-            So I did what I would do with a team that was failing. I wrote down what broke, made rules, and had the
-            agents check each other. Ten house laws came out of that autumn.
+            So I did what I would do with a team that was failing. I wrote down what broke, tightened the rules, and had
+            the agents check each other.
           </p>
           <p>
             Now my wife and I use it every day, for decisions, bills, appointments, purchases and the baby's care. It
-            isn't finished. I'm rebuilding it with less machinery.
+            isn't finished.
           </p>
         </div>
       </section>
 
       <section className="g-sec" id="staff">
         <span className="g-num">02 · The staff</span>
-        <h2>Why staff, and who is on it</h2>
+        <h2>One job per room</h2>
         <div className="g-why">
           <blockquote>
-              What separates rich from poor? I believe money buys time, by allowing the wealthy to do the things they enjoy
-              and offload the rest, while staying on top of their obligations and continuously improving. This most often
-              comes in the form of staff. All of these staff report in some sort of hierarchy and learn over time how to
-              make each of their roles personalized to exactly what the principals want. This OS was intended to help us
-              close that gap by doing as much as we can with software and agents.
-              <footer>What I wrote in November 2026 to an agent I had brought in to audit the whole thing</footer>
-            </blockquote>
+            I believe money buys time, by allowing the wealthy to do the things they enjoy and offload the rest, while
+            staying on top of their obligations and continuously improving. This most often comes in the form of staff.
+            <footer>From what I wrote in November 2026, to an agent I had brought in to audit the whole thing</footer>
+          </blockquote>
           <div>
             <p style={{ marginTop: 0 }}>
-              That is the test I hold it to. A good member of staff knows the context and hands you what you need before
-              you ask.
+              I started from that list of staff and asked how much of each job software could do. Each role below is a
+              room on our chat server and a folder on our disk. The folder is what the agent knows about us, and it
+              grows.
             </p>
-            <p>
-              So I started from that staff list and asked how much of each role software could do. Each role below is a
-              room on our chat server and a folder on our disk. Pick one.
-            </p>
+            <p>Pick one.</p>
           </div>
         </div>
         <Staff />
@@ -105,10 +101,10 @@ export default function Ga2RamOS() {
 
       <section className="g-sec" id="impact">
         <span className="g-num">03 · What it changed</span>
-        <h2>Is our life better? What I can count</h2>
+        <h2>What changed, counted from our chat history</h2>
         <p className="g-sub">
-          Staff are worth it if you get time and attention back. These numbers come from the chat history of 35 rooms
-          between August 18 and December 4, 2026.
+          Every number here comes from the saved history of 35 rooms between August 18 and December 4, 2026. Each card
+          says how it was counted.
         </p>
         <div className="g-impact">
           {IMPACT.map(x => (
@@ -126,48 +122,20 @@ export default function Ga2RamOS() {
         </p>
       </section>
 
-      <section className="g-sec" id="try">
-        <span className="g-num">04 · Try one</span>
-        <h2>One role you can try from here</h2>
-        <p className="g-sub">
-          Most of what the staff does is research, paperwork and reminders, and that doesn't fit in a demo. The baby log
-          does. One of us types a word into a chat room, the agent writes the care record, and the kitchen display
-          updates.
-        </p>
-        <p className="g-note g-lead">
-          What it gives us: neither of us keeps the count in our head, and neither of us needs a handover. When she
-          cries, the wall already says it has been over two hours since a diaper, about three since a feed, or
-          seventeen since a poop.
-        </p>
-        <Demo />
-      </section>
-
-      <section className="g-sec" id="what">
-        <span className="g-num">05 · What it is</span>
-        <h2>Four layers, and only one of them is an AI model.</h2>
-        <p className="g-sub">"AI agents run my house" sounds like a chat window. A member of this staff is four things, and the model is the one I can swap.</p>
-        <div className="g-layers">
-          {LAYERS.map((l, i) => (
-            <div key={l.name}><i>{String(i + 1).padStart(2, '0')}</i><h3>{l.name}</h3><p>{l.body}</p></div>
-          ))}
-        </div>
-        <div className="g-stack" aria-label="What it is built with">{STACK.map(x => <span key={x}>{x}</span>)}</div>
+      <section className="g-sec" id="buy">
+        <span className="g-num">04 · Why not buy one</span>
+        <h2>What you can buy, and why I didn't</h2>
+        <p className="g-sub">The two questions I get most, answered as plainly as I can.</p>
         <div className="g-qa">
           {QUESTIONS.map(x => <div key={x.q}><h3>{x.q}</h3><p>{x.a}</p></div>)}
         </div>
-        <h3 style={{ marginTop: 48, fontSize: 24 }}>The rest of what you can buy</h3>
         <table className="g-cmp">
           <tbody>{BUY_INSTEAD.map(([a, b]) => <tr key={a}><td>{a}</td><td>{b}</td></tr>)}</tbody>
         </table>
-      </section>
-
-      <section className="g-sec" id="data">
-        <span className="g-num">06 · Whose data</span>
-        <h2>The files stay in our house</h2>
-        <p className="g-sub">Staff see everything about a household. I wanted to own that record, instead of paying companies for access to my own life "in a cloud".</p>
+        <h3 className="g-h3">The record lives in our house. Each question goes out.</h3>
         <div className="g-house">
           <div className="g-box">
-            <h3>Inside the house</h3>
+            <h3>Stays in the house</h3>
             <ul>
               <li>Every agent's folder, notes and history</li>
               <li>The baby's care record</li>
@@ -179,73 +147,58 @@ export default function Ga2RamOS() {
           </div>
           <div className="g-pipe">one model call at a time</div>
           <div className="g-box out">
-            <h3>Outside</h3>
+            <h3>Goes out</h3>
             <ul>
-              <li>A model sees only what a given call sends it</li>
-              <li>No agent has a mail tool. The tool list enforces that</li>
+              <li>Each call sends the agent's job description, its recent notes and the recent chat to the AI company running that room</li>
+              <li>No agent has a mail tool, so nothing gets sent on our behalf</li>
               <li>We reach the house from our phones over a private network</li>
             </ul>
           </div>
         </div>
         <p style={{ marginTop: 30 }}>
-          The first plan was local models, so questions about medical and tax files never left the house. I tried it on
-          our hardware and gave up on purpose. The models that fit weren't good enough to trust. I'll try again when they
-          are.
+          The first plan was local models, so questions about medical and tax files never left the house at all. I tried
+          it on our hardware and stopped. The models that fit weren't good enough to trust. I'll try again when they are.
         </p>
       </section>
 
-      <section className="g-sec" id="night">
-        <span className="g-num">07 · Overnight</span>
-        <h2>What happens while we sleep</h2>
-        <p className="g-sub">Human staff brief each other at shift change. Ours do it at 4am, and it needs neither of us. Step through one night.</p>
-        <Night />
-      </section>
-
-      <section className="g-sec" id="models">
-        <span className="g-num">08 · Any model</span>
-        <h2>Any agent can run on any model</h2>
-        <p className="g-sub">I didn't want the staff to stop working when one AI company has a bad day. Each model choice is a named role in one config file. Click Claude to take it down.</p>
-        <Models />
-      </section>
-
-      <section className="g-sec" id="broke">
-        <span className="g-num">09 · What broke</span>
-        <h2>Eight things that broke</h2>
-        <p className="g-sub">A new team shows you where it fails. Most of what I know about running agents came from these. Open one.</p>
-        <div className="g-cards">
-          {INCIDENTS.map(x => (
-            <details className="g-inc" key={x.t}>
-              <summary><time>{x.d}</time><b>{x.t}</b></summary>
-              <div className="g-body"><p>{x.a}</p><p>{x.b}</p><div className="g-law">{x.law}</div></div>
-            </details>
-          ))}
-        </div>
-      </section>
-
-      <section className="g-sec" id="product">
-        <span className="g-num">10 · Product calls</span>
-        <h2>Eight product decisions, with dates</h2>
+      <section className="g-sec" id="calls">
+        <span className="g-num">05 · Calls I made</span>
+        <h2>Eight decisions, with dates</h2>
         <p className="g-sub">
-          Staff need tools, and the tools are products I own. The clearest one is the wall display and the baby
-          tracker behind it. It has two users, my wife and me. I decide what gets built, what gets cut and what counts
-          as done.
+          The agents will build anything I let them. Most of my job is deciding what goes in, what comes out, and when
+          something is done. Each of these is in my own words from the day.
         </p>
         <div className="g-cards">
           {PRODUCT_CALLS.map(x => (
             <details className="g-inc" key={x.t}>
               <summary><time>{x.d}</time><b>{x.t}</b></summary>
-              <div className="g-body"><p>{x.a}</p><p>{x.b}</p><div className="g-law">{x.law}</div></div>
+              <div className="g-body"><p>{x.a}</p><p>{x.b}</p></div>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <section className="g-sec" id="broke">
+        <span className="g-num">06 · What broke</span>
+        <h2>Eight things that broke</h2>
+        <p className="g-sub">Most of what I know about running agents came from these eight. Open one.</p>
+        <div className="g-cards">
+          {INCIDENTS.map(x => (
+            <details className="g-inc" key={x.t}>
+              <summary><time>{x.d}</time><b>{x.t}</b></summary>
+              <div className="g-body"><p>{x.a}</p><p>{x.b}</p>{x.law && <div className="g-law">{x.law}</div>}</div>
             </details>
           ))}
         </div>
       </section>
 
       <section className="g-sec" id="method">
-        <span className="g-num">11 · How I work</span>
+        <span className="g-num">07 · How I work</span>
         <h2>I manage agents the way I would manage a team</h2>
         <p className="g-sub">
           In August I posted this: "AI isn't another piece of software. Think of it as a workforce you manage." I studied
-          engineering, then spent fifteen years building and running teams. This uses both.
+          engineering, then spent fifteen years building and running teams. The rules below came out of the failures
+          above.
         </p>
         <div className="g-split">
           <div><h3>What I do</h3><ul>{I_DO.map(x => <li key={x}>{x}</li>)}</ul></div>
@@ -262,10 +215,53 @@ export default function Ga2RamOS() {
         </div>
       </section>
 
+      <section className="g-sec" id="how">
+        <span className="g-num">08 · How it works</span>
+        <h2>What it is made of</h2>
+        <p className="g-sub">Each member of this staff is four parts. The model is the part I can swap.</p>
+        <div className="g-layers">
+          {LAYERS.map((l, i) => (
+            <div key={l.name}><i>{String(i + 1).padStart(2, '0')}</i><h3>{l.name}</h3><p>{l.body}</p></div>
+          ))}
+        </div>
+        <div className="g-split" style={{ marginTop: 34 }}>
+          <div><h3>Done by code, every time</h3><ul>{CODE_DOES.map(x => <li key={x}>{x}</li>)}</ul></div>
+          <div><h3>Left to a model</h3><ul>{MODEL_DOES.map(x => <li key={x}>{x}</li>)}</ul></div>
+        </div>
+        <h3 className="g-h3">What happens while we sleep</h3>
+        <p className="g-sub">
+          Human staff brief each other at shift change. Ours do it at 4am. Step through one night. The receipt lines show
+          the format, with example values.
+        </p>
+        <Night />
+        <h3 className="g-h3">When one AI company goes down</h3>
+        <p className="g-sub">
+          I didn't want the staff to stop working when one company has a bad day. Each model choice is a named role in
+          one config file. Click Claude to take it down.
+        </p>
+        <Models />
+        <div className="g-stack" aria-label="What it is built with">{STACK.map(x => <span key={x}>{x}</span>)}</div>
+      </section>
+
+      <section className="g-sec" id="wall">
+        <span className="g-num">09 · The kitchen wall</span>
+        <h2>One room you can try from here</h2>
+        <p className="g-sub">
+          Most of what the staff does is research, paperwork and reminders, and that doesn't fit in a demo. The baby log
+          does. One of us types a word into a chat room, the agent writes the care record, and the kitchen display
+          updates.
+        </p>
+        <p className="g-note g-lead">
+          Neither of us keeps the count in our head, and neither of us needs a handover. When she cries, the wall
+          already says it has been over two hours since a diaper, about three since a feed, or seventeen since a poop.
+        </p>
+        <Demo />
+      </section>
+
       <section className="g-sec" id="timeline">
-        <span className="g-num">12 · Timeline</span>
-        <h2>{days.toLocaleString()} days, one piece at a time</h2>
-        <p className="g-sub">June 7 is day zero. We built from there piece by piece, each one on top of the last. Every line has a commit, a log entry or a message behind it.</p>
+        <span className="g-num">10 · Timeline</span>
+        <h2>What happened when, with sources</h2>
+        <p className="g-sub">June 7 is day zero. Every line has a commit, a log entry or a message behind it.</p>
         <ol className="g-tl">
           {TIMELINE.map(([d, t, src]) => (
             <li key={d + t}><time>{d}</time><div>{t}<small>source: {src}</small></div></li>
@@ -274,9 +270,9 @@ export default function Ga2RamOS() {
       </section>
 
       <section className="g-sec" id="today">
-        <span className="g-num">13 · Where it stands</span>
+        <span className="g-num">11 · Where it stands</span>
         <h2>Where it stands today</h2>
-        <p className="g-sub">In September I told the agents this system was costing me 500 times more time than doing the tasks myself. Some weeks that was true.</p>
+        <p className="g-sub">After {days.toLocaleString()} days, this is what I would keep, what is half there, and what didn't work.</p>
         <div className="g-score">
           <div><h3>Earning its keep</h3><ul>{SCORE.working.map(x => <li key={x}>{x}</li>)}</ul></div>
           <div><h3>Half there</h3><ul>{SCORE.half.map(x => <li key={x}>{x}</li>)}</ul></div>
@@ -289,8 +285,8 @@ export default function Ga2RamOS() {
       </section>
 
       <footer className="g-end">
-        <h2>I'm rebuilding it now with less machinery.</h2>
-        <p>If you run agents as a team too, let's compare notes.</p>
+        <h2>I'm rebuilding it now.</h2>
+        <p>If you're working out how people and agents should work together, let's compare notes.</p>
         <p className="g-links">
           <a href="https://www.linkedin.com/in/ramvijay" target="_blank" rel="noopener noreferrer">Find me on LinkedIn</a>
           <Link to="/projects">See the other projects</Link>
@@ -301,7 +297,7 @@ export default function Ga2RamOS() {
 }
 
 function Staff() {
-  const [i, setI] = useState(0)
+  const [i, setI] = useState(() => Math.max(0, STAFF.findIndex(r => r.name === 'Shopping')))
   const s = STAFF[i]
   return (
     <div className="g-staff">
@@ -313,7 +309,7 @@ function Staff() {
         ))}
       </div>
       <aside className="g-detail" aria-live="polite">
-        <p className="g-label">A wealthy household pays a</p>
+        <p className="g-label">The human version</p>
         <h3>{s.hire}</h3>
         <p className="g-label" style={{ marginTop: 14 }}>Ours is</p>
         <h3 style={{ fontSize: 27 }}>{s.name}</h3>
@@ -505,12 +501,9 @@ function Models() {
           {'  "fallback_order": ["claude", "codex"]\n}'}
         </pre>
         <p style={{ fontSize: 17, marginTop: 18 }}>
-          Models are paired by tier across companies, so a room that loses its model lands on the equivalent one. Gemini
-          is wired in as a third engine. The automatic pair today is Claude and Codex.
-        </p>
-        <p style={{ fontSize: 17 }}>
-          This came out of a bad week in September. I ran out of credits with one provider, then its login expired at
-          1:09am and ten of seventeen nightly handoffs failed. Model names were written into the code all over the server.
+          Models are paired by tier across companies, so a room that loses its model lands on the equivalent one. The
+          automatic pair today is Claude and Codex. Gemini is wired in as a third engine and I can move a room to it by
+          hand.
         </p>
         <p style={{ fontSize: 17 }}>
           What I told the agents: "If I decide that I want one of the rooms to wake up on Gemini tomorrow for a day, I need
