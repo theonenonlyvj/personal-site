@@ -205,3 +205,5 @@
 @media (max-width: 860px) { .g2 .g-impact { grid-template-columns: minmax(0, 1fr); } .g2 .g-impact h3 { min-height: 0; } }
 .g2 .g-note { margin: 22px 0 0; font-size: 17px; color: var(--ink-2); max-width: 70ch; }
 .g2 .g-lead { margin: 0 0 26px; color: var(--ink); font-size: 19px; }
+.g2 .g-story { max-width: 68ch; font-size: 20px; line-height: 1.6; }
+.g2 .g-story p { margin: 0 0 18px; }
