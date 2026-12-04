@@ -39,3 +39,9 @@ test('the home page card links to the page on this site', () => {
   renderWithRouter(<App />, { route: '/' })
   expect(screen.getByRole('link', { name: /see how it runs/i })).toHaveAttribute('href', '/ga2ramos')
 })
+
+test('product calls section lists dated decisions', () => {
+  renderWithRouter(<App />, { route: '/ga2ramos' })
+  expect(screen.getByRole('heading', { name: /eight product decisions/i })).toBeInTheDocument()
+  expect(screen.getByText(/cut a feature the user didn't want/i)).toBeInTheDocument()
+})
