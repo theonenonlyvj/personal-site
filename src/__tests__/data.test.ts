@@ -13,9 +13,9 @@ test('every project has required fields and a unique slug', () => {
   }
 })
 
-test('live projects have a liveUrl; coming-soon projects do not', () => {
+test('live projects have a liveUrl or a page on this site; coming-soon projects do not', () => {
   for (const p of projects) {
-    if (p.status === 'live') expect(p.liveUrl).toBeTruthy()
+    if (p.status === 'live') expect(p.liveUrl ?? p.internalPath).toBeTruthy()
     else expect(p.liveUrl).toBeNull()
   }
 })
@@ -32,8 +32,8 @@ test('no project text leaks contact info (stealth)', () => {
   expect(blob).not.toMatch(/\(?\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}/)
 })
 
-test('home projects are exactly five real projects', () => {
-  expect(HOME_SLUGS).toHaveLength(5)
+test('home projects are exactly six real projects', () => {
+  expect(HOME_SLUGS).toHaveLength(6)
   expect(homeProjects().map(p => p.slug)).toEqual(HOME_SLUGS)
 })
 

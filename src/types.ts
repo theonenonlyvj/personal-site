@@ -20,6 +20,8 @@ export interface Project {
   secondaryLink?: { url: string; label: string }
   /** Optional promo pill overlaid on the thumbnail (e.g. "Daily Challenges!"). */
   badge?: string
+  /** A page on this site (e.g. '/ga2ramos'). When set, the card links here instead of to liveUrl. */
+  internalPath?: string
   /** Draw an accent outline around the whole card to make it stand out. */
   highlight?: boolean
 }

@@ -2,6 +2,19 @@ import type { Project } from '../types'
 
 export const projects: Project[] = [
   {
+    slug: 'ga2ramos',
+    name: 'Ga2RamOS',
+    blurb: 'Rich people have staff. I built mine. Dozens of AI agents run our house, one per job, from three computers that live in it. Our files stay home.',
+    repo: null,
+    liveUrl: null,
+    internalPath: '/ga2ramos',
+    status: 'live',
+    thumbnail: '/screenshots/ga2ramos.png',
+    featured: true,
+    thumbPosition: '0% 0%',
+    cta: 'See how it runs',
+  },
+  {
     slug: 'vwiki-race',
     name: 'VWiki Race',
     blurb: 'A Wikipedia race. Start on one article and reach another in as few clicks as you can. New challenges every day, with streaks and leaderboards.',
@@ -147,9 +160,9 @@ export const projects: Project[] = [
   },
 ]
 
-// The home page shows exactly these five, in this order (VJ 2026-10-02), then a "see all" teaser.
+// The home page shows exactly these, in this order (five chosen by VJ 2026-10-02; Ga2RamOS added first 2026-12-03), then a "see all" teaser.
 // (This list, not the `featured` flag, decides the home page.)
-export const HOME_SLUGS = ['vwiki-race', 'justdosas', 'jaipur', 'see-me-fly', 'health-downloader']
+export const HOME_SLUGS = ['ga2ramos', 'vwiki-race', 'justdosas', 'jaipur', 'see-me-fly', 'health-downloader']
 
 export function homeProjects(): Project[] {
   return HOME_SLUGS.map(slug => projects.find(p => p.slug === slug)).filter((p): p is Project => p !== undefined)

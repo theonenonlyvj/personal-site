@@ -1,7 +1,7 @@
 import App from '../App'
 import { renderWithRouter } from '../test-utils'
 
-const ROUTES = ['/', '/projects', '/about', '/contact']
+const ROUTES = ['/', '/projects', '/about', '/contact', '/ga2ramos']
 const FORBIDDEN = [
   /open to work/i, /seeking/i, /available for hire/i, /hire me/i,
   /\bresume\b/i, /résumé/i, /curriculum vitae/i, /\bCV\b/,

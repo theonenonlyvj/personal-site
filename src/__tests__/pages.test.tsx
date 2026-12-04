@@ -20,7 +20,7 @@ test('Projects page links live projects to their demo URLs', () => {
   r(<Projects />)
   const live = projects.filter(p => p.status === 'live')
   const hrefs = screen.getAllByRole('link').map(a => a.getAttribute('href'))
-  for (const p of live) expect(hrefs).toContain(p.liveUrl)
+  for (const p of live) expect(hrefs).toContain(p.internalPath ?? p.liveUrl)
 })
 
 test('Home shows the landing blurb', () => {
@@ -29,10 +29,10 @@ test('Home shows the landing blurb', () => {
   expect(screen.getByText(/started as a question i could not drop/i)).toBeInTheDocument()
 })
 
-test('Home features exactly the five chosen projects, in order, plus a "see all" teaser', () => {
+test('Home features exactly the six chosen projects, in order, plus a "see all" teaser', () => {
   r(<Home />)
   const names = screen.getAllByRole('heading', { level: 3 }).map(h => h.textContent)
-  expect(names).toEqual(['VWiki Race', 'JustDosas', 'Jaipur', 'See Me Fly', 'Health Downloader'])
+  expect(names).toEqual(['Ga2RamOS', 'VWiki Race', 'JustDosas', 'Jaipur', 'See Me Fly', 'Health Downloader'])
   const seeAll = screen.getByRole('link', { name: /see all/i })
   expect(seeAll).toHaveAttribute('href', '/projects')
   // the teaser names a few of the projects that aren't on the home page
