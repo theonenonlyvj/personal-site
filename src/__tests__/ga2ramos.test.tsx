@@ -45,3 +45,9 @@ test('product calls section lists dated decisions', () => {
   expect(screen.getByRole('heading', { name: /eight product decisions/i })).toBeInTheDocument()
   expect(screen.getByText(/cut a feature the user didn't want/i)).toBeInTheDocument()
 })
+
+test('impact section shows measured outcomes', () => {
+  renderWithRouter(<App />, { route: '/ga2ramos' })
+  expect(screen.getByRole('heading', { name: /is our life better/i })).toBeInTheDocument()
+  expect(screen.getByText('109 of 109')).toBeInTheDocument()
+})

@@ -56,7 +56,7 @@ export const STAFF: StaffRole[] = [
   { hire: 'Household manager', name: 'Housekeeper', room: '#housekeeper', what: 'The list for the cleaner, and how to look after the floors.', ex: 'My wife gives it five things for the cleaner and gets the same five back in plain Spanish.' },
   { hire: 'Mechanic', name: 'Cars', room: '#cars', what: 'Service history, what is due, and a second opinion before I pay a shop.', ex: 'I send a photo of a receipt with no words. It files it and adds it to what the car has cost.' },
   { hire: 'Vet\'s front desk', name: 'Pets', room: '#pets', what: 'The cats have a file: vaccines, vet visits, and what to do when one of them does something alarming.', ex: 'At the vet, it read the estimate with me and caught the same vaccine listed two ways.' },
-  { hire: 'Family secretary', name: 'Family messages', room: '#comms', what: 'Help with the messages that matter: announcements, thank-yous, and the family tree for the baby\'s book.', ex: 'My grandmother writes to me in Tamil, which I can\'t read. It translates her messages and helps me answer in Tamil.' },
+  { hire: 'Family therapist', name: 'Family relations', room: '#comms', what: 'A place to think through family dynamics, which got louder around the birth, and to find the words for the messages that matter.', ex: 'My grandmother writes to me in Tamil, which I can\'t read. It translates her messages and helps me answer in Tamil.' },
   { hire: 'Travel agent', name: 'Travel', room: '#travel', what: 'Trip paperwork, plus the wall tile that shows which planes are over the house.', ex: 'I asked what plane was overhead. Under a minute later: a 737 at 34,000 feet, and why it was leaving two trails.' },
   { hire: 'Event planner', name: 'Events', room: '#events', what: 'It ran the planning for our baby shower: guest list, food order, what was still open.', ex: 'Three days before more than 60 people came over, I asked what was pending and had the list in under a minute.' },
   { hire: 'Handyman', name: 'Tinkering', room: '#tinkering', what: 'Hardware projects and repairs I do myself, with it reading the manuals.', ex: 'It walked me through moving both of our thermostats off their maker\'s servers in one afternoon. They run from our own server now.' },
@@ -108,6 +108,19 @@ export const BUY_INSTEAD = [
   ['A family wall calendar', 'Calendar, chores and meals. Fixed features.'],
   ['A baby tracker app', 'Good at one thing. Nothing else in the house can use what it knows.'],
   ['A smart-home hub', 'Knows your light switches, not your life.'],
+]
+
+export interface Impact { life: string; n: string; unit: string; how: string }
+
+// Counted on 2026-12-04 from the verbatim history of 35 rooms, Aug 18 to Dec 4, 2026.
+// Job-search, employer and build rooms are not in the count.
+export const IMPACT: Impact[] = [
+  { life: 'Someone answers at 3am', n: '742', unit: 'messages sent between midnight and 6am', how: 'Half of them got a first reply within 22 seconds. No person we could hire is awake and caught up at that hour.' },
+  { life: 'We don\'t wait for answers', n: '35 sec', unit: 'median time to a first reply, any room, any hour', how: 'Measured on 5,788 messages. 86% had a reply inside two minutes, so we ask things we would otherwise skip.' },
+  { life: 'It is part of every day', n: '109 of 109', unit: 'days that one of us used it', how: 'In a typical week we use 18 different rooms. It lives in the chat app we already have open.' },
+  { life: 'My wife uses it, and she didn\'t build it', n: '15% → 41%', unit: 'her share of our messages, August to November', how: 'She has used 23 rooms on 101 of those days. She asks it for things and expects them to work.' },
+  { life: 'We walk into the pediatrician with numbers', n: '3,001', unit: 'care entries in the baby\'s first 90 days', how: 'Before a checkup I asked for feeds and diapers by week since birth. The table took about five minutes, and neither of us had to remember anything.' },
+  { life: 'It annoys me less each month', n: '13% → 5%', unit: 'of my messages with a swear word or a filed complaint', how: 'September to November, across every room. It is a crude measure and it moves the right way.' },
 ]
 
 export interface Incident { d: string; t: string; a: string; b: string; law: string }
