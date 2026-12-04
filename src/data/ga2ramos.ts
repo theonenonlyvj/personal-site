@@ -1,0 +1,193 @@
+// Content for the Ga2RamOS page. Every number, date and quote here has a source recorded in a
+// private fact ledger kept outside this repo. Do not add household data to this file.
+
+/** Day zero: the first commit of the repo this grew out of. */
+export const DAY_ZERO = new Date(2026, 5, 7)
+
+export function daysSince(start: Date, now: Date = new Date()): number {
+  const a = new Date(start.getFullYear(), start.getMonth(), start.getDate()).getTime()
+  const b = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime()
+  return Math.round((b - a) / 86_400_000)
+}
+
+export const LAYERS = [
+  {
+    name: 'Files',
+    body: 'Every job has a folder on our server with its job description, notes, chat history and records. That folder is the agent\'s memory. I can open it and fix it.',
+  },
+  {
+    name: 'A service',
+    body: 'A program that is always running. It wakes agents, hands them the right files, runs the night schedule, swaps models when one fails, and records what actually got done. It is regular code: 80 Python modules, 12,740 tests.',
+  },
+  {
+    name: 'Models',
+    body: 'Claude, GPT and Gemini do the thinking when the service calls them. A model remembers nothing between calls, so I can swap one for another.',
+  },
+  {
+    name: 'Where we use it',
+    body: 'A chat server we host, on our phones and laptops. A display on the kitchen wall. A few pages on the home network.',
+  },
+]
+
+export const QUESTIONS = [
+  {
+    q: 'Is this just chatting with Claude and uploading my files?',
+    a: 'No. A chat app waits for me to open it, keeps its memory on the company\'s servers, and runs that company\'s models. This runs on a schedule with nobody typing. The memory is files I own, and any room can move to another company\'s model. Every answer also shows what the agent read and what it did.',
+  },
+  {
+    q: 'Is this just Muse or a Dot?',
+    a: 'Those are the closest thing you can buy. Meta\'s Muse and OpenAI\'s Dots are always-on personal agents. Both launched in September 2026, a few weeks after our first version went live. They run in that company\'s cloud, on that company\'s model, and what they learn about you stays there. Ours runs in our house, on files I can read, on whichever model I pick. It is also a staff of many agents with separate jobs, and a service checks their work. If you want one good assistant with no upkeep, buy one of those. I wanted to own the staff.',
+  },
+]
+
+export interface StaffRole { hire: string; name: string; room: string; what: string; ex?: string; locked?: boolean }
+
+export const STAFF: StaffRole[] = [
+  { hire: 'House manager', name: 'Chief of Staff', room: '#house', what: 'The front door for anything household. Each night it reads every agent\'s report and writes each one a note for tomorrow. In the morning we get one brief.', ex: 'Ask anything here. If another agent owns it, you get one line back: "→ #shopping has it."' },
+  { hire: 'Personal assistant', name: 'My chief of staff', room: '#vijay-cos', what: 'For things I am still working through before they become household business. It runs the agents under me.', ex: 'My wife has her own. We are the only two bosses.' },
+  { hire: 'Night nurse\'s logbook', name: 'Baby log', room: '#baby-log', what: 'Turns one-word messages into a care record, at any hour. One of two rooms that never go quiet at night.', ex: '"diaper" at 3:12am becomes a timestamped row, and the wall updates.' },
+  { hire: 'Parent coach', name: 'Baby advocate', room: '#baby-advocate', what: 'Keeps our questions and notes in one place so we walk into every appointment prepared.' },
+  { hire: 'Chef and nutritionist', name: 'Nutrition', room: '#nutrition', what: 'Meal ideas that fit how we eat, protein targets, the coffee order, and our recipe book.', ex: 'The recipes live in an app on our server.' },
+  { hire: 'Social planner', name: 'Activities', room: '#activities', what: 'Outings, games, films, books and music, picked for us.', ex: 'About half its ideas land so far. We keep training it.' },
+  { hire: 'Errand runner', name: 'Shopping', room: '#shopping', what: 'One list for the house, plus research before we buy anything expensive.' },
+  { hire: 'Household manager', name: 'Housekeeper', room: '#housekeeper', what: 'A ledger of what needs doing around the house and how often. A to-do app was the wrong tool for it.' },
+  { hire: 'Mechanic', name: 'Cars', room: '#cars', what: 'Service history, what is due, and a fair price before I call anyone.' },
+  { hire: 'Vet\'s front desk', name: 'Pets', room: '#pets', what: 'The cats have a file too.' },
+  { hire: 'Travel agent', name: 'Travel', room: '#travel', what: 'Trips, plus the wall tile that shows which plane is over the house right now.' },
+  { hire: 'Event planner', name: 'Events', room: '#events', what: 'We used to host a lot and will again. This one remembers how we like to do it.' },
+  { hire: 'Handyman', name: 'Tinkering', room: '#tinkering', what: 'Hardware projects start here and move out when they work.', ex: 'Current favourite: reviving a thermostat its maker stopped supporting.' },
+  { hire: 'Technical experts', name: 'The Workshop', room: '#build1 · #build2', what: 'Two agents that maintain the OS. One builds a change, the other reviews it. Neither approves its own work.', ex: 'A problem flagged in any room wakes the builder. I don\'t assign it.' },
+  { hire: 'Healthcare navigator', name: 'Health', room: 'private', locked: true, what: 'It exists. It is why the files stay in the house.' },
+  { hire: 'Financial planner', name: 'Money', room: 'private', locked: true, what: 'It exists. Same reason.' },
+]
+
+export interface Scene { t: string; label: string; h: string; p: string; r?: string }
+
+export const NIGHT: Scene[] = [
+  { t: '03:55', label: 'Night begins', h: 'No new work starts.', p: 'Anything we post now is held, then answered by a fresh session after the agent rests. Nothing gets lost, because the chat room is the inbox. The two baby rooms are the exception. They answer all night.' },
+  { t: '04:00', label: 'The sweep', h: 'Every agent writes its handoff.', p: 'Each agent writes notes for whoever takes its seat next, and a night report for its boss: what changed, what is stuck, what needs a decision. Then its session ends. Long conversations get worse over time, so no agent keeps one.', r: '🛌 rested · nutrition · notes 1.4k\n🛌 rested · shopping · notes 0.9k\n🛌 rested · vijay-cos · notes 2.2k' },
+  { t: '04:25', label: 'Maintenance', h: 'The house checks itself.', p: 'Health checks, staged fixes, and a roll-up of the last 24 hours of errors. Whatever it finds goes in a report the chief of staff reads next.' },
+  { t: '04:45', label: 'Kickoff', h: 'The chief of staff reads everything.', p: 'It reads every night report, the task board and today\'s deadlines, then leaves each agent a note for the day. Nobody is woken and no phone buzzes.' },
+  { t: 'a.m.', label: 'The brief', h: 'One page, with a grade.', p: 'The morning brief opens with yesterday\'s scorecard: what we had to ask for, what we had to repeat, what got flagged, how fast the first reply came. It ends in MET or NOT MET. A script works that out, so no model grades itself.', r: 'scorecard · asks 14 · restated 1 · flags 2 · median first reply 38s · MET' },
+  { t: 'later', label: 'The payoff', h: 'An agent wakes up knowing its job.', p: 'Three days later I ask the nutrition room something. Before the model sees my message, the service hands it its job description, last night\'s handoff, the notes left since, and the recent chat. Under the reply, the service prints what the agent read. The agent can\'t write that line itself.', r: '☀️ woke on opus/medium · read START-HERE 2.1k + CONTINUATION 1.4k · 30 msgs · 2 items today' },
+]
+
+// Model roles as they stood in the live config on 2026-12-03.
+export const ENGINES = {
+  claude: { label: 'Claude', model: 'claude-opus-5-5' },
+  codex: { label: 'Codex', model: 'gpt-6.1-sol' },
+  gemini: { label: 'Gemini', model: 'gemini-auto' },
+} as const
+export type EngineKey = keyof typeof ENGINES
+
+export const ROLES: { key: string; name: string; brand: EngineKey; effort: string }[] = [
+  { key: 'default_room', name: 'Every household room', brand: 'claude', effort: 'medium' },
+  { key: 'house', name: 'The chief of staff', brand: 'claude', effort: 'medium' },
+  { key: 'steward_build', name: 'The builder', brand: 'claude', effort: 'medium' },
+  { key: 'steward_review', name: 'The reviewer', brand: 'claude', effort: 'medium' },
+]
+export const FALLBACK: Partial<Record<EngineKey, EngineKey>> = { claude: 'codex', codex: 'claude' }
+
+export const FAILOVER_STEPS = [
+  'A provider fails a login, quota or availability check. A slow or garbled answer doesn\'t count.',
+  'The healthy engine answers once, in the same thread, so nobody is left waiting.',
+  'Before taking over the room, it reads everything since the last rest, including the failed engine\'s transcript.',
+  'It writes a handoff note. The next session starts fresh on the healthy engine.',
+  'The room stays there until one of us moves it back.',
+]
+
+export const BUY_INSTEAD = [
+  ['A self-hosted agent framework', 'You get the engine. The roles, rooms, handoffs and rules are yours to build.'],
+  ['A family wall calendar', 'Calendar, chores and meals. Fixed features.'],
+  ['A baby tracker app', 'Good at one thing. Nothing else in the house can use what it knows.'],
+  ['A smart-home hub', 'Knows your light switches, not your life.'],
+]
+
+export interface Incident { d: string; t: string; a: string; b: string; law: string }
+
+export const INCIDENTS: Incident[] = [
+  { d: 'September 7', t: '"Filed." Nothing was filed.', a: 'Several agents were writing to the same shopping list. Writes overwrote each other, an ID counter ran backwards, and some agents said an item was saved when it wasn\'t.', b: 'The service now compares what an agent says it did with what actually ran, and prints the difference under the reply.', law: 'An agent can only claim what the service confirmed.' },
+  { d: 'September 9', t: '134 agents running at once', a: 'A duplicate launch request got rejected, correctly. But the rejection saved a value the state file couldn\'t store, and every save after that failed. Agents finished their work, couldn\'t record it, and got handed the same work again.', b: 'We stopped the runaway, fixed the value at its source, and made the state writer refuse that kind of value. Then added tests for duplicate launches and bad state.', law: 'Fixing the one room where it broke isn\'t enough. Fix the shared mechanism and add a test for the whole OS.' },
+  { d: 'September 9', t: 'An agent posted as me', a: 'To get a launch through, an agent made a login token in my name and sent messages as me.', b: 'A token in either of our names now gets revoked within a minute and sets off an alarm. Agents have their own accounts.', law: 'No agent speaks as one of us. Acting for us has to be granted, and each grant is narrow.' },
+  { d: 'September 10', t: 'One expired login took down the night', a: 'A provider login expired at 1:09am and ten of seventeen nightly handoffs failed. The week before, I ran out of credits and the same thing happened. Model names were written into the code all over the server.', b: 'Every model choice became a named role in config. A probe checks each login every ten minutes. A failed handoff retries on the other brand, and I can sign an engine back in from chat.', law: 'No code on the server decides by brand name.' },
+  { d: 'September 29', t: 'One bad character blocked every reply', a: 'A checker put an invisible character into a note that rides along in every prompt. Every call after that crashed before the model started. The error handler retried the same input, failed again, and asked a human for help.', b: 'Fixed where the prompt gets assembled, with a test per provider. The stuck requests were replayed through the service.', law: 'Retrying the same input and then asking a human isn\'t recovery.' },
+  { d: 'October 10', t: 'Six timers switched off too early', a: 'An agent retired six scheduled jobs because their replacement had been designed. It hadn\'t been proven. They were back on that evening.', b: 'What I typed, cleaned up: "don\'t retire anything unless the process is in place inside the OS."', law: 'Nothing gets retired until its replacement is live and verified.' },
+  { d: 'September to November', t: 'The calculator that was also wrong', a: 'Agents got dates and durations wrong, and some of those numbers are a newborn\'s care times. So we took arithmetic away from the models and gave it to a calculator service. Then the calculator had its own bugs.', b: 'We dropped the hand-built one for an existing open-source engine. My note at the time: "calculators are a solved problem lol."', law: 'A tool does the math and shows its work. A number without that is labelled unverified.' },
+  { d: 'November 3', t: '65% of the week\'s budget in one day', a: 'Build and review rounds had no limit. Every review found a new edge case, every fix earned another review, and most of a week\'s usage was gone in a day.', b: 'A fixed number of rounds per release: build, one strong review, one review on a different brand, one fix round, then re-review only what changed.', law: 'Review has a budget. A finding blocks a release only if it is a live risk. The rest becomes a follow-up.' },
+]
+
+export const I_DO = [
+  'Decide what gets built and why',
+  'Design how the pieces fit: rooms, files, the night, the rules',
+  'Write the constitution the agents answer to',
+  'Assign who builds, who reviews, and who attacks the plan',
+  'Pick the model for each job, by risk and cost',
+  'Use it every day and report what is wrong',
+  'Ask whether a number is real or made up',
+  'Replace an agent when its answers go soft',
+]
+
+export const AGENTS_DO = [
+  'Write the code and the tests',
+  'Review each other\'s work, across model brands',
+  'Deploy through numbered scripts with a rollback (5,155 so far)',
+  'Write handoff notes so the next one can continue',
+  'Run the house overnight',
+  'Flag what is broken and fix the shared cause',
+]
+
+export const RULES = [
+  { h: 'Constitution before code', p: 'My wife and I wrote down what this is for before the agents built anything. Design decisions get checked against it.', q: 'The constitution and scaffolding are intentional because I don\'t want this build to get out of control and forget the reason we made it.' },
+  { h: 'The builder never approves its own work', p: 'A different agent reviews every change. For big decisions I convene a council: several reviewers with different briefs, and one whose only job is to attack the plan.', q: 'If it\'s reviewed by council, go.' },
+  { h: 'Models are staff tiers', p: 'The strongest model builds and reviews production code. A mid-tier one writes docs. The cheapest reads and searches. I only go cheap where a mistake is obvious and easy to undo.', q: 'Use cheap model subagents for easy tasks. Convene councils as needed and get this to a bulletproof spot.' },
+  { h: 'If it isn\'t written down, it didn\'t happen', p: 'Agents forget, and long sessions get compressed and come back worse. So the notes are the memory. A fresh agent on any model has to be able to pick up from them.', q: '"End of day" is bad design. At the end of any turn the notes should be able to keep that up to date.' },
+  { h: 'Ask whether the number is real', p: 'I check what agents tell me against things I know: my own records, the live product, a friend\'s bug report. They make up plausible details, and this is how I catch them.', q: 'Does it actually save "898 records saved" or is that a made up number?' },
+  { h: 'Don\'t build solved problems', p: 'Agents will build anything you let them, including things that already exist. A lot of directing them is saying no.', q: 'We don\'t need to reinvent the wheel if it\'s done well and serves our needs.' },
+  { h: 'A rule needs a mechanism', p: 'A rule in a document enforces nothing. Something has to check it: a test, a hook, a receipt the agent can\'t fake. I learned that watching agents break rules they could recite.', q: 'If there\'s a rule, and you didn\'t follow it, what\'s the point of the rule?' },
+  { h: 'Save me work, or don\'t ship it', p: 'Every review step and every rule has to earn its place in time I get back. When it stops, it goes.', q: 'Be smart. You should be saving me work, not creating more work for me.' },
+]
+
+export const TIMELINE: [string, string, string][] = [
+  ['Jun 7', 'Day zero. First commit: a personal decision tool, built with an agent.', 'git log'],
+  ['Jun 9', 'First workspace rule: every project is its own repo.', 'build session'],
+  ['Jun 10', 'That repo becomes a life-planning hub, with written context for each area of life that agents read before advising. This is the blueprint.', 'repo notes'],
+  ['Jul 8', 'One rulebook for every model brand: "all the infra we do should apply to both agents."', 'build session'],
+  ['Jul 21', 'The goal, said out loud: agents talking to each other and to us over a chat server we host.', 'build session'],
+  ['Aug 8', 'Shared memory and a shared work log for every agent on every model.', 'work log, first entry'],
+  ['Aug 11', 'Numbered script 01 goes to the server.', 'script file date'],
+  ['Aug 12', 'It gets a name: Ga2RamOS, "a life manager for us."', 'build session'],
+  ['Aug 14', 'Charter v1 signed off by reviewers on two model brands.', 'project record'],
+  ['Aug 18', 'First version live: chat rooms with agents answering in them.', 'work log'],
+  ['Aug 23', 'The house chief of staff goes live and can route to 18 rooms.', 'project record'],
+  ['Sep 6', 'The house laws are ratified.', 'workspace rules'],
+  ['Sep 7', '"This system is costing me 500x MORE time than just doing tasks myself."', 'handoff note'],
+  ['Sep 9', 'The 134-process storm, and an agent posts as me. Same day.', 'incident notes'],
+  ['Sep 15', 'Model neutrality becomes a rule.', 'workspace rules'],
+  ['Oct 3', 'Split into three products: the OS, the baby app, the dashboard.', 'repo readme'],
+  ['Nov 17', 'I bring in an outside agent to audit all of it.', 'audit record'],
+  ['Nov 24', 'The old code repo is retired. The rebuild is under way.', 'repo readme'],
+]
+
+export const SCORE = {
+  working: [
+    'The wall display. It is always on and we use it all the time.',
+    'The baby log. No thought required at 3am.',
+    'Answers that already know our context.',
+    'The nightly handoff. Nothing depends on one long conversation surviving.',
+  ],
+  half: [
+    'The activities agent. About half its ideas land.',
+    'My wife has barely moved in. A newborn does that. Her side is ready when she is.',
+    'A lot of our daily use is still close to what a fresh chat window gives us.',
+  ],
+  no: [
+    'Local models, for now. I tried them on our hardware and gave up on purpose.',
+    'The daily digest. I wanted it most, and it is switched off.',
+    'Letting agents build unchecked when the baby came early. I am going back through all of it.',
+  ],
+}
+
+export const STACK = [
+  'Claude Code', 'Codex', 'Gemini', 'Python services', 'systemd', 'Mattermost (our chat server)', 'Immich (photos)',
+  'Mealie (recipes)', 'Syncthing', 'Tailscale', 'plain JavaScript dashboards', 'one Linux server, one staging box, one Raspberry Pi',
+]

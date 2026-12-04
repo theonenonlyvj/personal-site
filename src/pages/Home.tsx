@@ -11,10 +11,10 @@ export default function Home() {
       <header className="hero">
         <h1>Things I build for fun.</h1>
         <p className="lede">
-          Each one started as a question I could not drop. What plane is that over the house right now? Can I get from
+          Each one started as a question I could not drop. Can software do what a rich family's staff does? What plane is that over the house right now? Can I get from
           Dosa to Jimmy Carter in five Wikipedia clicks? Where have I actually flown? Can a baby-tracker button work with
           no cloud behind it? Can I rebuild a card game so we can play it on the couch? The answers live here. Start with
-          these five.
+          these six.
         </p>
       </header>
 
@@ -60,7 +60,9 @@ function Row({ project: p, flip }: { project: Project; flip: boolean }) {
         <h3>{p.name}</h3>
         <p>{p.blurb}</p>
         <div className="links">
-          {live ? (
+          {p.internalPath ? (
+            <Link to={p.internalPath}>{p.cta}</Link>
+          ) : live ? (
             <a href={p.liveUrl!} target="_blank" rel="noopener noreferrer">{p.cta}</a>
           ) : (
             <span className="soon">Coming soon</span>

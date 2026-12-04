@@ -1,5 +1,6 @@
 import type { Project } from '../types'
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 
 export function ProjectCard({ project }: { project: Project }) {
   const isLive = project.status === 'live' && project.liveUrl
@@ -51,7 +52,11 @@ export function ProjectCard({ project }: { project: Project }) {
         <h3 style={{ margin: 0, fontSize: 28 }}>{project.name}</h3>
         <p style={{ margin: 0, color: 'var(--ink-2)', flex: 1 }}>{project.blurb}</p>
         <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
-          {isLive ? (
+          {project.internalPath ? (
+            <Link to={project.internalPath} style={{ fontWeight: 700, color: 'var(--ink)' }}>
+              {project.cta} →
+            </Link>
+          ) : isLive ? (
             <a
               href={project.liveUrl!}
               target="_blank"
