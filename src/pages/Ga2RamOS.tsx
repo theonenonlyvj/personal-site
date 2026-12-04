@@ -3,7 +3,7 @@ import type { FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import '../styles/ga2ramos.css'
 import {
-  AGENTS_DO, BUY_INSTEAD, DAY_ZERO, ENGINES, FAILOVER_STEPS, FALLBACK, INCIDENTS, I_DO, LAYERS, NIGHT, PRODUCT_CALLS, QUESTIONS,
+  AGENTS_DO, BUY_INSTEAD, DAY_ZERO, ENGINES, FAILOVER_STEPS, FALLBACK, IMPACT, INCIDENTS, I_DO, LAYERS, NIGHT, PRODUCT_CALLS, QUESTIONS,
   ROLES, RULES, SCORE, STACK, STAFF, TIMELINE, daysSince,
 } from '../data/ga2ramos'
 import type { EngineKey } from '../data/ga2ramos'
@@ -11,7 +11,7 @@ import type { EngineKey } from '../data/ga2ramos'
 const asset = (path: string) => `${import.meta.env.BASE_URL}${path}`
 
 const SECTIONS = [
-  ['try', 'Try it'], ['staff', 'The staff'], ['what', 'What it is'], ['data', 'Whose data'], ['night', 'Overnight'],
+  ['try', 'Try it'], ['staff', 'The staff'], ['impact', 'What it changed'], ['what', 'What it is'], ['data', 'Whose data'], ['night', 'Overnight'],
   ['models', 'Any model'], ['broke', 'What broke'], ['product', 'Product calls'], ['method', 'How I work'], ['timeline', 'Timeline'],
   ['today', 'Where it stands'],
 ] as const
@@ -77,8 +77,31 @@ export default function Ga2RamOS() {
         <Staff />
       </section>
 
+      <section className="g-sec" id="impact">
+        <span className="g-num">03 · What it changed</span>
+        <h2>Is our life better? What I can count</h2>
+        <p className="g-sub">
+          Staff are worth it if you get time and attention back. These numbers come from the chat history of 35 rooms
+          between August 18 and December 4, 2026.
+        </p>
+        <div className="g-impact">
+          {IMPACT.map(x => (
+            <div key={x.life}>
+              <h3>{x.life}</h3>
+              <b>{x.n}</b>
+              <span>{x.unit}</span>
+              <p>{x.how}</p>
+            </div>
+          ))}
+        </div>
+        <p className="g-note">
+          I don't have an honest number for hours saved, so I don't give one. In September it cost me more time than it
+          gave back.
+        </p>
+      </section>
+
       <section className="g-sec" id="what">
-        <span className="g-num">03 · What it is</span>
+        <span className="g-num">04 · What it is</span>
         <h2>Four layers, and only one of them is an AI model.</h2>
         <p className="g-sub">"AI agents run my house" sounds like a chat window. Here is what is actually running.</p>
         <div className="g-layers">
@@ -97,7 +120,7 @@ export default function Ga2RamOS() {
       </section>
 
       <section className="g-sec" id="data">
-        <span className="g-num">04 · Whose data</span>
+        <span className="g-num">05 · Whose data</span>
         <h2>The files stay in our house</h2>
         <p className="g-sub">I wanted to own my data, instead of paying companies for access to my own life "in a cloud".</p>
         <div className="g-house">
@@ -130,21 +153,21 @@ export default function Ga2RamOS() {
       </section>
 
       <section className="g-sec" id="night">
-        <span className="g-num">05 · Overnight</span>
+        <span className="g-num">06 · Overnight</span>
         <h2>What happens while we sleep</h2>
         <p className="g-sub">None of this needs either of us. Step through one night.</p>
         <Night />
       </section>
 
       <section className="g-sec" id="models">
-        <span className="g-num">06 · Any model</span>
+        <span className="g-num">07 · Any model</span>
         <h2>Any agent can run on any model</h2>
         <p className="g-sub">Each model choice is a named role in one config file. Click Claude to take it down.</p>
         <Models />
       </section>
 
       <section className="g-sec" id="broke">
-        <span className="g-num">07 · What broke</span>
+        <span className="g-num">08 · What broke</span>
         <h2>Eight things that broke</h2>
         <p className="g-sub">Most of what I know about running agents came from these. Open one.</p>
         <div className="g-cards">
@@ -158,7 +181,7 @@ export default function Ga2RamOS() {
       </section>
 
       <section className="g-sec" id="product">
-        <span className="g-num">08 · Product calls</span>
+        <span className="g-num">09 · Product calls</span>
         <h2>Eight product decisions, with dates</h2>
         <p className="g-sub">
           The wall display and the baby tracker have two users, my wife and me. I decide what gets built, what gets cut
@@ -175,7 +198,7 @@ export default function Ga2RamOS() {
       </section>
 
       <section className="g-sec" id="method">
-        <span className="g-num">09 · How I work</span>
+        <span className="g-num">10 · How I work</span>
         <h2>I manage agents the way I would manage a team</h2>
         <p className="g-sub">
           In August I posted this: "AI isn't another piece of software. Think of it as a workforce you manage." I studied
@@ -197,7 +220,7 @@ export default function Ga2RamOS() {
       </section>
 
       <section className="g-sec" id="timeline">
-        <span className="g-num">10 · Timeline</span>
+        <span className="g-num">11 · Timeline</span>
         <h2>{days.toLocaleString()} days, one piece at a time</h2>
         <p className="g-sub">June 7 is day zero. We built from there piece by piece, each one on top of the last. Every line has a commit, a log entry or a message behind it.</p>
         <ol className="g-tl">
@@ -208,7 +231,7 @@ export default function Ga2RamOS() {
       </section>
 
       <section className="g-sec" id="today">
-        <span className="g-num">11 · Where it stands</span>
+        <span className="g-num">12 · Where it stands</span>
         <h2>Where it stands today</h2>
         <p className="g-sub">In September I told the agents this system was costing me 500 times more time than doing the tasks myself. Some weeks that was true.</p>
         <div className="g-score">
