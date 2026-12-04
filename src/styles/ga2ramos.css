@@ -207,3 +207,5 @@
 .g2 .g-lead { margin: 0 0 26px; color: var(--ink); font-size: 19px; }
 .g2 .g-story { max-width: 68ch; font-size: 20px; line-height: 1.6; }
 .g2 .g-story p { margin: 0 0 18px; }
+.g2 .g-h3 { margin: 56px 0 10px; font-size: 28px; }
+.g2 .g-qa + .g-cmp { margin-top: 34px; }

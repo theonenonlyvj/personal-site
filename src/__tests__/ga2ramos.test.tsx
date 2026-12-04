@@ -11,7 +11,7 @@ test('day count starts at day zero and counts whole days', () => {
 test('the Ga2RamOS page renders its thesis and says what it is', () => {
   renderWithRouter(<App />, { route: '/ga2ramos' })
   expect(screen.getByRole('heading', { level: 1, name: /rich people have staff/i })).toBeInTheDocument()
-  expect(screen.getByRole('heading', { name: /only one of them is an ai model/i })).toBeInTheDocument()
+  expect(screen.getByRole('heading', { name: /what it is made of/i })).toBeInTheDocument()
   expect(screen.getByText(/is this just muse or a dot/i)).toBeInTheDocument()
 })
 
@@ -42,12 +42,12 @@ test('the home page card links to the page on this site', () => {
 
 test('product calls section lists dated decisions', () => {
   renderWithRouter(<App />, { route: '/ga2ramos' })
-  expect(screen.getByRole('heading', { name: /eight product decisions/i })).toBeInTheDocument()
-  expect(screen.getByText(/cut a feature the user didn't want/i)).toBeInTheDocument()
+  expect(screen.getByRole('heading', { name: /eight decisions, with dates/i })).toBeInTheDocument()
+  expect(screen.getByText(/cut a feature its user didn't want/i)).toBeInTheDocument()
 })
 
 test('impact section shows measured outcomes', () => {
   renderWithRouter(<App />, { route: '/ga2ramos' })
-  expect(screen.getByRole('heading', { name: /is our life better/i })).toBeInTheDocument()
-  expect(screen.getByText('109 of 109')).toBeInTheDocument()
+  expect(screen.getByRole('heading', { name: /what changed, counted from our chat history/i })).toBeInTheDocument()
+  expect(screen.getAllByText('108 of 109').length).toBeGreaterThan(0)
 })
