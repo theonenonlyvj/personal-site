@@ -84,6 +84,11 @@ export default function Ga2RamOS() {
           Staff are worth it if you get time and attention back. These numbers come from the chat history of 35 rooms
           between August 18 and December 4, 2026.
         </p>
+        <p className="g-note g-lead">
+          The plainest one has no number. Neither of us keeps the count in our head any more, and neither of us needs a
+          handover. When she cries, the wall already says it has been over two hours since a diaper, about three since
+          a feed, or seventeen since a poop.
+        </p>
         <div className="g-impact">
           {IMPACT.map(x => (
             <div key={x.life}>
